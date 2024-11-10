@@ -172,46 +172,94 @@
    - **Space Complexity**: O(n * m), where n is the number of words and m is their average length
    - **When to Use**: For applications like autocomplete, dictionary implementations, spell-checking, and IP routing, where prefix-based searches are common and need to be efficient.
 
+## 🌳 Trees Summary Table
+
+| Tree Type               | Strengths                                         | Ideal Use Cases                                                                                     | Insertion    | Deletion    | Search      | Space Complexity |
+|-------------------------|---------------------------------------------------|-----------------------------------------------------------------------------------------------------|--------------|-------------|-------------|------------------|
+| **Binary Search Tree**  | Simple, efficient for basic search and insertion  | Small datasets, where perfect balance isn’t critical                                               | O(log n) avg, O(n) worst | O(log n) avg, O(n) worst | O(log n) avg, O(n) worst | O(n)             |
+| **AVL Tree**            | Self-balancing, guarantees logarithmic performance | Applications with frequent updates needing predictable performance, like databases                  | O(log n)     | O(log n)    | O(log n)    | O(n)             |
+| **Red-Black Tree**      | Self-balancing, efficient with frequent insertions and deletions | Dynamic systems with continuous changes, like operating system schedulers                         | O(log n)     | O(log n)    | O(log n)    | O(n)             |
+| **B-Tree**              | Handles massive datasets, optimized for disk access | Databases, file systems, applications handling large disk-based datasets                           | O(log n)     | O(log n)    | O(log n)    | O(n)             |
+| **Trie (Prefix Tree)**  | Efficient for prefix-related operations            | Autocomplete, spell checking, dictionary lookups, IP routing                                        | O(m)         | O(m)        | O(m)        | O(N * M) in worst case |
+
+**Notes**:
+- **Binary Search Tree**: Efficient for smaller datasets, but performance can degrade without balancing.
+- **AVL Tree**: Maintains strict balance, ensuring consistent performance at the cost of more complex insertion and deletion operations.
+- **Red-Black Tree**: Allows slight imbalance for faster insertion and deletion, offering a good trade-off for dynamic data.
+- **B-Tree**: Optimized for systems where data is stored on disk, minimizing disk access for large datasets.
+- **Trie**: Useful for applications with prefix-based searches; space complexity varies based on prefix sharing across entries.
+
 ---
 
 ## 🔢 Probabilistic Data Structures
 
-1. **HyperLogLog** 🧮:
-   - **How**: A probabilistic algorithm for estimating the **count of unique elements** (cardinality) in a large dataset with minimal memory. HyperLogLog uses hash functions to map items into "buckets" and tracks the maximum number of leading zeroes in these hash values, which correlates with the cardinality of the dataset. This enables HyperLogLog to provide approximate counts using significantly less space than exact methods.
+## 🔢 Probabilistic Data Structures
+
+### 1. **Bloom Filter** 🌸
+   - **How**: A probabilistic data structure for **membership testing** that quickly checks if an element might be in a set. It utilizes multiple hash functions to map elements to specific bits in a fixed-size bit array. When all bits mapped for an element are set, the element may be in the set (with a small chance of false positives), otherwise, it is definitely not in the set.
+   - **Real-World Applications**:
+     - **Redis**: Uses Bloom filters in RedisBloom for fast membership checks across large datasets.
+     - **Chromium**: Uses Bloom filters for URL and data filtering in its optimization guide.
+     - **Apache Spark**: Integrates Bloom filters for efficient data loading, avoiding redundancies.
+     - **RocksDB**: Employs Bloom filters for optimized disk lookups.
+     - **ScyllaDB**: Utilizes Bloom filters to improve data retrieval speeds, ideal for high-performance databases.
+   - **Requires**: Unordered data
+   - **Time Complexity**: O(k) for insert and lookup, where `k` is the number of hash functions
+   - **Space Complexity**: O(m), where `m` is the size of the bit array
+   - **When to Use**: Ideal for membership testing in systems needing high-speed responses with low memory usage, such as in spell-checking, web caches, and network traffic filtering.
+
+### 2. **HyperLogLog** 🧮
+   - **How**: HyperLogLog is used for **cardinality estimation** (counting unique elements) in large datasets. It uses hash functions to map elements into "buckets," tracking the maximum number of leading zeroes in hash values to estimate the dataset's cardinality. This method requires significantly less memory than exact counting.
+   - **Real-World Applications**:
+     - **Amazon Redshift**: Supports approximate distinct counts for large datasets, enabling efficient querying.
+     - **ScyllaDB**: Utilizes HyperLogLog for key count estimation in SSTable management.
+     - **Redis**: Commands like PFADD and PFCOUNT enable memory-efficient cardinality estimations.
+     - **Facebook and Google BigQuery**: Used for user interaction counts in analytics.
    - **Requires**: Unordered data
    - **Time Complexity**: O(1) for insertion and lookup
-   - **Space Complexity**: O(1), requiring fixed memory that is independent of the dataset size
-   - **When to Use**: Ideal for situations where approximate unique counts are sufficient, such as analytics, network monitoring, and large-scale logging systems where memory efficiency is critical.
+   - **Space Complexity**: O(m), requiring fixed memory that scales minimally with dataset size
+   - **When to Use**: Best for applications needing approximate unique counts with minimal memory, such as in analytics, network monitoring, and social media user tracking.
 
-2. **CountMinSketch** 📊:
-   - **How**: A probabilistic structure that approximates the **frequency** of items in a data stream, using multiple hash functions to map items to a set of counters. Each counter approximates how many times an item has been observed, and the smallest counter for an item is taken as its frequency estimate. This approach provides a space-efficient way to approximate frequency at the cost of some accuracy (with no overestimation).
+### 3. **Count-Min Sketch** 📊
+   - **How**: Count-Min Sketch provides approximate **frequency estimation** by hashing elements to multiple counters. The minimum counter value across hashes is taken as the frequency estimate, allowing frequency tracking with limited memory.
+   - **Real-World Applications**:
+     - **Redis**: Used for estimating the frequency of large data items.
+     - **Network Traffic Analysis**: Detects frequent packets and heavy hitters.
+     - **E-commerce & AdTech**: Real-time product or ad popularity tracking, optimizing inventory and ad placements.
    - **Requires**: Unordered data
-   - **Time Complexity**: O(1) for insertion and frequency estimation
-   - **Space Complexity**: O(w * d), where `w` is the width (number of counters) and `d` is the depth (number of hash functions)
-   - **When to Use**: Useful for tracking the frequency of items in data streams (like IP traffic, word counts) where memory is limited and exact counts are not required.
+   - **Time Complexity**: O(d) for insertion and query, where `d` is the depth (number of hash functions)
+   - **Space Complexity**: O(w * d), where `w` is width (number of counters) and `d` is depth
+   - **When to Use**: For tracking item frequencies in data streams (e.g., popular topics in social media, network traffic analysis) where memory is constrained.
 
-3. **BloomFilter** 🌸:
-   - **How**: A probabilistic data structure for **membership testing** that can quickly check if an element is possibly in a set, with some false positives but no false negatives. Bloom filters use multiple hash functions to map elements to specific bits in a fixed-size bit array. If all bits for an element are set, the item may be in the set (with a chance of false positives); otherwise, it is definitely not in the set.
-   - **Requires**: Unordered data
-   - **Time Complexity**: O(k) for insertion and lookup, where `k` is the number of hash functions
-   - **Space Complexity**: O(m), where `m` is the size of the bit array
-   - **When to Use**: Ideal for fast membership checks in large datasets (e.g., spam filters, cache lookups) where occasional false positives are acceptable and memory needs to be conserved.
-
-4. **SkipList** ⬆️:
-   - **How**: A **layered list structure** that enables efficient search, insertion, and deletion operations by skipping over parts of the list, allowing it to behave like a balanced tree. Each element has links to nodes several steps ahead, making it possible to "skip" through the list in logarithmic time. SkipLists maintain elements in sorted order by creating multiple layers, which speeds up traversal.
-   - **Requires**: Ordered data (ordering is achieved by layering)
-   - **Time Complexity**: O(log n) for search, insertion, and deletion
-   - **Space Complexity**: O(n) for storing the elements and their levels
-   - **When to Use**: An alternative to balanced trees (like AVL or Red-Black Trees) for ordered data where search and update operations are needed, such as in database indexes and real-time data applications.
-
-5. **TDigest** 🔢:
-   - **How**: A data structure designed to **approximate quantiles** for large datasets, especially useful for computing high percentiles. TDigest clusters data points into centroids, which represent ranges of values, and uses these centroids to estimate quantiles with high accuracy. This structure is highly efficient for estimating percentiles over continuous data streams.
+### 4. **t-digest** 🔢
+   - **How**: t-digest approximates **quantile calculations** and is efficient for tracking high percentiles in large datasets. By clustering data points into centroids representing ranges of values, t-digest enables accurate quantile estimation with a compact structure.
+   - **Real-World Applications**:
+     - **Redis Stack**: Enables real-time percentile and quantile queries.
+     - **Apache Druid**: Essential for percentile aggregations in large, interactive analytics.
+     - **PostgreSQL & ElasticSearch**: Supports percentile aggregations for massive datasets.
+     - **Amazon Redshift**: Facilitates quantile estimation for reports on extensive data tables.
    - **Requires**: Unordered data
    - **Time Complexity**: O(log k) for insertion, where `k` is the number of centroids
    - **Space Complexity**: O(n) for storing centroids
-   - **When to Use**: Best suited for applications requiring fast, approximate quantile estimates, such as latency measurement, real-time monitoring, and summarizing large datasets.
+   - **When to Use**: For quantile and percentile estimations in streaming data, useful in monitoring systems, real-time analytics, and latency tracking.
 
-6. **MinHash & SimHash** 🔎:
-   - **How**: Both MinHash and SimHash are **similarity estimation algorithms** that efficiently determine how similar two datasets are by representing each dataset as a compact "signature." MinHash is used for set similarity, while SimHash is more commonly used for vector or text similarity. Both generate compact representations that allow for quick comparison between datasets without full traversal.
-   - **Time Complexity**: O(n) for creating a signature, where `n` is the number of elements or features in the dataset
-   - **When to Use**: Ideal for applications needing **approximate similarity checks**, such as recommendation engines, document deduplication, and near-duplicate detection in large datasets.
+### 5. **MinHash & SimHash** 🔎
+   - **How**: MinHash and SimHash are **similarity estimation algorithms** that provide a way to compare datasets by creating compact "signatures." MinHash is used for set similarity, ideal for deduplication, while SimHash is more common for text or vector similarity.
+   - **Real-World Applications**:
+     - **MinHash**: Used in document and web page deduplication, collaborative filtering, and genomic analysis.
+     - **SimHash**: Deployed in search engines for duplicate content detection, social media for grouping similar posts, and plagiarism detection.
+   - **Time Complexity**: O(n) for creating a signature, where `n` is the number of elements or features
+   - **When to Use**: Useful for approximate similarity checks in large datasets, like recommendation engines, document deduplication, and detecting near-duplicates in content feeds.
+
+### Summary Table
+
+| Data Structure     | Time Complexity       | Space Complexity | Use Cases                                                                                                                                           |
+|--------------------|-----------------------|------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Bloom Filter**   | Insert/Search: O(k)   | O(m)            | Fast membership testing (e.g., RedisBloom, Spark data loading, RocksDB for disk lookups)                                                            |
+| **HyperLogLog**    | Insert: O(1)          | O(m)            | Cardinality estimation for large datasets (e.g., Redshift, ScyllaDB SSTables, Redis for distinct counts)                                            |
+| **Count-Min Sketch** | Insert/Query: O(d) | O(w * d)        | Frequency estimation in data streams (e.g., Redis for item frequency, network traffic, e-commerce real-time trends)                                 |
+| **t-digest**       | Insert: O(log(n))     | O(n)            | Quantile estimation (e.g., Redis for percentile queries, Apache Druid for large-scale data, ElasticSearch for accurate percentile queries)         |
+| **SimHash**        | Insert: O(n)          | O(n)            | Similarity detection (e.g., document deduplication, social media content grouping, plagiarism detection)                                            |
+| **MinHash**        | Insert: O(n * k)      | O(n * k)        | Set similarity (e.g., document deduplication in search indexing, collaborative filtering, genomic analysis)                                        |
+| **Skip List**      | Avg O(log(n))         | O(n)            | Ordered set operations (e.g., in-memory databases, priority queues, version control)                                                               |
+
