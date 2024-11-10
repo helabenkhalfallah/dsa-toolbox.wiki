@@ -1,5 +1,3 @@
-# 📋 DSA Toolbox Cheat Sheet 💻
-
 ## 🔍 Search Algorithms
 1. **BinarySearch** 🔎:
    - How: Performs binary search on a sorted array.
