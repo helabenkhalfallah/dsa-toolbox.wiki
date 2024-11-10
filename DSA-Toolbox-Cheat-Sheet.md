@@ -1,4 +1,3 @@
-
 # DSA Toolbox
 
 ## 🔍 Search Algorithms
@@ -38,7 +37,10 @@
    - Space Complexity: O(1)
    - When to Use: For sorted arrays, potentially improving upon binary search in some cases.
 
+---
+
 ## ⚙️ Sort Algorithms
+
 1. **HeapSort** ⛓️:
    - How: Constructs a max-heap to repeatedly extract the maximum element for ordering the array.
    - Requires: Unsorted data
@@ -63,6 +65,7 @@
 ---
 
 ## 🧠 Cache Algorithms
+
 1. **LFU (Least Frequently Used)** 🚶‍♂️:
    - How: Evicts the least frequently accessed items.
    - Time Complexity: O(1) for access, O(log n) for eviction
@@ -78,6 +81,7 @@
 ---
 
 ## 🏗️ Heaps
+
 1. **MaxHeap** 🔝:
    - How: Binary tree where each parent node is greater than its children.
    - Requires: Unsorted data (internally ordered)
@@ -95,6 +99,7 @@
 ---
 
 ## 🔗 Linked List
+
 1. **LinkedList** 🔗:
    - How: Collection of nodes, each with a reference to the next node.
    - Requires: Unsorted or sorted data
@@ -111,16 +116,18 @@
 
 ---
 
-## 🚪 Queue
+## 🚪 Queue and Stack
+
+### Queue
+
 1. **Queue** 🏃‍♀️:
    - How: FIFO structure; elements are added at the rear and removed from the front.
    - Time Complexity: O(1) for enqueue/dequeue
    - Space Complexity: O(n)
    - When to Use: For task scheduling.
 
----
+### Stack
 
-## 🏗️ Stack
 1. **Stack** 🧳:
    - How: LIFO structure; elements are added and removed from the top.
    - Time Complexity: O(1) for push/pop
@@ -129,17 +136,8 @@
 
 ---
 
-## 🌲 Treaps
-1. **Treap** 🎲:
-   - How: Binary search tree that follows a heap property.
-   - Requires: Unsorted data (self-balancing)
-   - Time Complexity: O(log n)
-   - Space Complexity: O(n)
-   - When to Use: For balanced tree operations.
-
----
-
 ## 🌳 Trees
+
 1. **AVLTree** 🏋️‍♂️:
    - How: BST with self-balancing.
    - Requires: Sorted data for insertions.
@@ -154,11 +152,60 @@
    - Space Complexity: O(n)
    - When to Use: For ordered dataset searches.
 
+3. **RedBlackTree** 🔴⚫:
+   - How: A self-balancing binary search tree with properties ensuring balanced height after insertions and deletions.
+   - Requires: Sorted or unsorted data (maintains balance automatically)
+   - Time Complexity: O(log n) for insert, delete, and search
+   - Space Complexity: O(n)
+   - When to Use: For datasets with frequent inserts/deletes needing balanced structure.
+
+4. **Trie** 🔡:
+   - How: A tree-like structure used for storing associative arrays, typically strings, based on their prefix.
+   - Requires: Unsorted data (organizes by prefixes)
+   - Time Complexity: O(m) where m is the length of the word
+   - Space Complexity: O(n)
+   - When to Use: For prefix-based searches, such as autocomplete.
+
 ---
 
 ## 🔢 Probabilistic Data Structures
-1. **BloomFilter** 🌸:
-   - How: Probabilistic set membership.
-   - Requires: N/A (probabilistic, unordered)
-   - Time Complexity: O(k) where k = hash functions.
+
+1. **HyperLogLog** 🧮:
+   - How: Estimates the cardinality (number of unique elements) within a large dataset.
+   - Requires: Unordered data
+   - Time Complexity: O(1)
+   - Space Complexity: O(1)
+   - When to Use: For large datasets needing unique element count approximations.
+
+2. **CountMinSketch** 📊:
+   - How: Approximate structure for tracking frequency of items.
+   - Requires: Unordered data
+   - Time Complexity: O(1)
+   - Space Complexity: O(w * d)
+   - When to Use: For frequency counting when memory is constrained.
+
+3. **BloomFilter** 🌸:
+   - How: Probabilistic structure for set membership tests with some false positives.
+   - Requires: Unordered data
+   - Time Complexity: O(k) where k = hash functions used
    - Space Complexity: O(m)
+   - When to Use: For fast membership checks with minimal memory.
+
+4. **SkipList** ⬆️:
+   - How: Data structure allowing fast search, insertion, and deletion by skipping over sections.
+   - Requires: Unordered data (ordered internally by layers)
+   - Time Complexity: O(log n)
+   - Space Complexity: O(n)
+   - When to Use: For ordered sets where balanced search is needed.
+
+5. **TDigest** 🔢:
+   - How: For accurate quantile calculations, approximating distributions.
+   - Requires: Unordered data
+   - Time Complexity: O(log k)
+   - Space Complexity: O(n)
+   - When to Use: For efficient quantile approximations in large datasets.
+
+6. **MinHash & SimHash** 🔎:
+   - How: Probabilistic algorithms for estimating the similarity between sets.
+   - Time Complexity: O(n)
+   - When to Use: For fast similarity checks in recommendation systems and document comparisons.
