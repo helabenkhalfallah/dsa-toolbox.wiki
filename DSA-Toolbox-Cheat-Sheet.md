@@ -12,11 +12,12 @@
    - **When to Use**: Best suited for large, sorted datasets where the primary goal is fast lookup. Commonly used in applications like database indexing, dictionary search, and any scenario where data is pre-sorted for efficient retrieval.
 
 ```
-   - **Array**:        [1, 3, 5, 7, 9, 11]
-   - **Target**:       7
-   - **Step 1**:       Check midpoint (5) -> Search right half
-   - **Step 2**:       New Array: [7, 9, 11] -> Check midpoint (7)
-   - **Result**:       Target found!
+const sortedData = [1, 3, 5, 7, 9, 11];
+const target = 7;
+console.log("Sorted Data:", sortedData);
+
+const index = binarySearch(sortedData, target, { compareFn: (a, b) => a - b, isSorted: true });
+console.log("Binary Search Result:", index !== -1 ? `Found at index ${index}` : "Not found");
 ```
 
 2. **ExponentialSearch** ⚡:
@@ -29,11 +30,12 @@
    - **When to Use**: Exponential Search is particularly useful for very large, sorted datasets where the approximate position of the target is unknown, such as in **unbounded or infinite-length arrays** (e.g., data streams) or when accessing elements in a remote database or file where direct access is costly.
 
 ```
-   - **Array**:        [1, 3, 5, 7, 9, 11, 13, 15, 17]
-   - **Target**:       13
-   - **Step 1**:       Exponential growth (1, 2, 4, 8) -> Find range [8, 17]
-   - **Step 2**:       Binary Search in range -> Check midpoint (13)
-   - **Result**:       Target found!
+const sortedData = [1, 3, 5, 7, 9, 11, 13, 15];
+const target = 13;
+console.log("Sorted Data:", sortedData);
+
+const index = exponentialSearch(sortedData, target, { compareFn: (a, b) => a - b, isSorted: true });
+console.log("Exponential Search Result:", index !== -1 ? `Found at index ${index}` : "Not found");
 ```
 
 3. **HybridSearch** 🔄:
@@ -44,36 +46,12 @@
    - **When to Use**: Useful when the dataset size varies, optimizing efficiency without prior sorting.
 
 ```
-Array:       [3, 1, 4, 1, 5]
-Target:      4
-Config:      { linearSearchThreshold: 100, binarySearchThreshold: 10000, isSorted: false }
-Search Type: Linear Search (small array)
-Steps:
-  1. Starting linear search on unsorted array
-  2. Target found at index 2
-Result:      Index 2
+const data = [3, 1, 4, 1, 5, 9];
+const target = 4;
+console.log("Data:", data);
 
-Array:       [1, 3, 5, 7, 9, 11, 13]
-Target:      9
-Config:      { linearSearchThreshold: 100, binarySearchThreshold: 10000, isSorted: true }
-Search Type: Binary Search (sorted mid-sized array)
-Steps:
-  1. Array is already sorted, starting binary search
-  2. Check midpoint (7) -> Search right half
-  3. New Array: [9, 11, 13] -> Check midpoint (9)
-  4. Target found at midpoint
-Result:      Index 4
-
-Array:       Array(100000).fill().map((_, i) => i)
-Target:      99999
-Config:      { linearSearchThreshold: 100, binarySearchThreshold: 10000, isSorted: true }
-Search Type: Red-Black Tree (large array)
-Steps:
-  1. Construct Red-Black Tree from dataset
-  2. Insert all elements into tree
-  3. Begin tree search for target
-  4. Target found in Red-Black Tree
-Result:      true
+const index = hybridSearch(data, target, { compareFn: (a, b) => a - b, isSorted: false });
+console.log("Hybrid Search Result:", index !== -1 ? `Found at index ${index}` : "Not found");
 ```
 
 4. **LinearSearch** 🏃‍♂️:
@@ -84,12 +62,15 @@ Result:      true
    - **When to Use**: Best for small or unsorted datasets due to simplicity.
 
 ```
-   - **Array**:        [4, 1, 7, 2, 9]
-   - **Target**:       7
-   - **Step 1**:       Check 4 -> Not Found
-   - **Step 2**:       Check 1 -> Not Found
-   - **Step 3**:       Check 7 -> Target found!
-   - **Result**:       Target found at index 2
+// Example:
+let array = [4, 1, 7, 2, 9];
+let target = 7;
+
+// Steps:
+1. Check 4 -> Not Found
+2. Check 1 -> Not Found
+3. Check 7 -> Target found!
+Result: Target found at index 2
 ```
 
 5. **TernarySearch** 🔢:
@@ -100,11 +81,14 @@ Result:      true
    - **When to Use**: For sorted arrays, potentially improving efficiency in some cases over binary search.
 
 ```
-   - **Array**:        [1, 2, 5, 8, 9, 12, 15]
-   - **Target**:       9
-   - **Step 1**:       Divide into thirds, check midpoints (5 and 12)
-   - **Step 2**:       Search middle section [8, 9]
-   - **Result**:       Target found at index 4
+// Example:
+let array = [1, 2, 5, 8, 9, 12, 15];
+let target = 9;
+
+// Steps:
+1. Divide into thirds -> Compare target with 5 and 12
+2. Narrow down to middle section [8, 9]
+3. Result: Target found at index 4
 ```
 
 ---
@@ -119,10 +103,11 @@ Result:      true
    - **When to Use**: Ideal when memory is a constraint, as it sorts in place without additional memory. However, it does not maintain the relative order of equal elements (not stable), making it less suitable when sorting stability is required.
 
 ```
-   - **Array**:        [12, 3, 9, 1, 4, 7]
-   - **Step 1**:       Build max-heap -> [12, 4, 9, 1, 3, 7]
-   - **Step 2**:       Swap max with last, reduce heap size, re-heapify
-   - **Result**:       Sorted Array [1, 3, 4, 7, 9, 12]
+const data = [12, 3, 9, 1, 4, 7];
+console.log("Unsorted:", data);
+
+const sortedData = heapSort([...data], (a, b) => a - b);
+console.log("Heap Sorted:", sortedData);
 ```
 
 2. **MergeSort** 🔄:
@@ -133,10 +118,11 @@ Result:      true
    - **When to Use**: MergeSort is stable and ideal for large datasets where sorting stability is important. It’s also well-suited for linked lists, as it doesn’t require random access to elements and can merge linked lists efficiently without additional space overhead.
 
 ```
-   - **Array**:        [5, 3, 8, 6, 2, 7, 4, 1]
-   - **Step 1**:       Split into [5, 3, 8, 6] and [2, 7, 4, 1]
-   - **Step 2**:       Split further and sort, then merge
-   - **Result**:       Sorted Array [1, 2, 3, 4, 5, 6, 7, 8]
+const data = [5, 3, 8, 6, 2, 7, 4, 1];
+console.log("Unsorted:", data);
+
+const sortedData = mergeSort([...data], (a, b) => a - b);
+console.log("Merge Sorted:", sortedData);
 ```
 
 3. **TimSort** ⏱️:
@@ -147,10 +133,11 @@ Result:      true
    - **When to Use**: TimSort is the default sort in JavaScript, Python, and Java because of its efficiency with real-world data. It’s particularly useful when handling datasets with pre-existing order, as it can exploit partially sorted runs to improve performance.
 
 ```
-   - **Array**:        [12, 4, 7, 1, 9, 5]
-   - **Step 1**:       Break array into runs, sort each run
-   - **Step 2**:       Merge sorted runs
-   - **Result**:       Sorted Array [1, 4, 5, 7, 9, 12]
+const data = [12, 4, 7, 1, 9, 5];
+console.log("Unsorted:", data);
+
+const sortedData = timSort([...data], (a, b) => a - b);
+console.log("Tim Sorted:", sortedData);
 ```
 
 ---
@@ -164,10 +151,14 @@ Result:      true
    - **When to Use**: LFU is ideal for scenarios where items that are accessed most frequently are likely to be accessed again, such as in databases, content delivery networks, and recommendation systems where popular items need to stay in memory longer.
 
 ```
-   - **Data**:         [A, B, A, C, A, B, D]
-   - **Step 1**:       Track frequency of each item
-   - **Step 2**:       Evict item with lowest frequency if cache is full
-   - **Result**:       LFU cache with most accessed items retained
+const lfuCache = new LFUCache<number, string>(3); // Cache with capacity 3
+lfuCache.set(1, "apple");
+lfuCache.set(2, "banana");
+lfuCache.get(1); // Access "apple"
+lfuCache.set(3, "cherry");
+lfuCache.set(4, "date"); // Evicts least frequently used item
+
+console.log("LFU Cache Contents:", lfuCache);
 ```
 
 2. **LRU (Least Recently Used)** 🕰️:
@@ -177,10 +168,14 @@ Result:      true
    - **When to Use**: LRU is optimal when there is a high likelihood that recently accessed items will be accessed again soon. It’s commonly used in operating systems, database caches, and web browsers where user access patterns follow temporal locality (i.e., recently used items are likely to be reused in the near future).
 
 ```
-   - **Data**:         [A, B, C, D, E]
-   - **Step 1**:       Access items in sequence
-   - **Step 2**:       When cache limit is reached, evict least recently accessed item
-   - **Result**:       LRU cache retains most recently used items
+const lruCache = new LRUCache<number, string>(3); // Cache with capacity 3
+lruCache.set(1, "apple");
+lruCache.set(2, "banana");
+lruCache.get(1); // Access "apple"
+lruCache.set(3, "cherry");
+lruCache.set(4, "date"); // Evicts least recently used item
+
+console.log("LRU Cache Contents:", lruCache);
 ```
 
 ---
@@ -209,10 +204,13 @@ Result:      true
    - **When to Use**: MinHeap is perfect for **priority queues** where quick access to the smallest element is important. It’s often used in algorithms like Dijkstra’s shortest path, Prim’s minimum spanning tree, and other scenarios where the smallest element must be processed first.
 
 ```
-   - **Array**:        [9, 4, 7, 1, -2, 6]
-   - **Step 1**:       Build min-heap
-   - **Step 2**:       Extract min element, re-heapify
-   - **Result**:       Sorted elements by repeated min extraction
+const minHeap = new MinHeap<number>();
+minHeap.insert(9);
+minHeap.insert(4);
+minHeap.insert(7);
+
+console.log("Extract Min:", minHeap.extract()); // Output: 4
+console.log("Heap After Extraction:", minHeap);
 ```
 
 ---
@@ -265,12 +263,13 @@ Result:      true
    - **When to Use**: Ideal for processes that follow a **first-in, first-out order**, such as task scheduling, buffering data streams, handling requests in network traffic, and breadth-first search in graphs.
 
 ```
-   - **Operations**:   Enqueue 1, 2, 3, Dequeue
-   - **Step 1**:       Enqueue 1 → Queue: [1]
-   - **Step 2**:       Enqueue 2 → Queue: [1, 2]
-   - **Step 3**:       Enqueue 3 → Queue: [1, 2, 3]
-   - **Step 4**:       Dequeue → Remove 1
-   - **Result**:       Queue [2, 3]
+const queue = new Queue<number>();
+queue.enqueue(1);
+queue.enqueue(2);
+queue.enqueue(3);
+
+console.log("Dequeue:", queue.dequeue()); // Output: 1
+console.log("Current Queue:", queue);
 ```
 
 ### Stack 🧳:
@@ -281,12 +280,13 @@ Result:      true
    - **When to Use**: Stacks are useful for **reversing elements**, handling **backtracking** tasks (like navigating back in browser history), and **managing function calls** in programming languages, as each function call is pushed onto the stack and removed upon completion. Stacks are also essential in algorithms for evaluating expressions and parsing.
 
 ```
-   - **Operations**:   Push 10, 20, 30, Pop
-   - **Step 1**:       Push 10 → Stack: [10]
-   - **Step 2**:       Push 20 → Stack: [10, 20]
-   - **Step 3**:       Push 30 → Stack: [10, 20, 30]
-   - **Step 4**:       Pop → Remove 30
-   - **Result**:       Stack [10, 20]
+const stack = new Stack<number>();
+stack.push(10);
+stack.push(20);
+stack.push(30);
+
+console.log("Pop:", stack.pop()); // Output: 30
+console.log("Current Stack:", stack);
 ```
 
 ---
@@ -301,19 +301,15 @@ Result:      true
    - **When to Use**: For applications needing efficient, dynamic insertion and deletion in a sorted structure, such as database indexing.
 
 ```
-   - **Elements**:     Insert 5, 3, 7, 2, 4
-   - **Step-by-Step**:
-       - Step 1: Insert 5 as root
-       - Step 2: Insert 3 left of 5, then 7 right of 5
-       - Step 3: Insert 2 left of 3, then 4 right of 3
-   - **Result**:       BST:
-        ```
-          5
-         / \
-        3   7
-       / \
-      2   4
-        ```
+const bst = new BinarySearchTree<number>();
+bst.insert(5);
+bst.insert(3);
+bst.insert(7);
+
+console.log("Search 5:", bst.search(5) ? "Found" : "Not found");
+console.log("Delete 3");
+bst.delete(3);
+console.log("Search 3:", bst.search(3) ? "Found" : "Not found");
 ```
 
 2. **AVLTree** 🏋️‍♂️:
@@ -324,13 +320,15 @@ Result:      true
    - **When to Use**: Ideal for applications with frequent inserts and deletes, where balanced height is crucial for consistent performance, like in-memory databases and priority queues.
 
 ```
-   - **Elements**:     Insert 20, 4, 26, 3, 9
-   - **Step-by-Step**:
-       - Step 1: Insert 20 as root
-       - Step 2: Insert 4 left of 20, then 26 right of 20
-       - Step 3: Insert 3 left of 4, insert 9 right of 4
-       - Step 4: Perform rotations to balance
-   - **Result**:       Balanced AVL Tree
+const avlTree = new AVLTree<number>();
+avlTree.insert(15);
+avlTree.insert(10);
+avlTree.insert(20);
+
+console.log("Search 15:", avlTree.search(15) ? "Found" : "Not found");
+console.log("Delete 10");
+avlTree.delete(10);
+console.log("Search 10:", avlTree.search(10) ? "Found" : "Not found");
 ```
 
 3. **RedBlackTree** 🔴⚫:
@@ -341,11 +339,15 @@ Result:      true
    - **When to Use**: Suitable for applications requiring frequent updates with guaranteed balance, such as associative containers (e.g., maps, sets) and memory management subsystems.
 
 ```
-   - **Elements**:     Insert 7, 3, 18, 10, 22, 8, 11, 26
-   - **Step-by-Step**:
-       - Step 1: Insert nodes and color each red or black
-       - Step 2: Apply rotations and color flips to balance
-   - **Result**:       Balanced Red-Black Tree
+const rbTree = new RedBlackTree<number>();
+rbTree.insert(10);
+rbTree.insert(20);
+rbTree.insert(5);
+
+console.log("Search 10:", rbTree.search(10) ? "Found" : "Not found");
+console.log("Delete 10");
+rbTree.delete(10);
+console.log("Search 10:", rbTree.search(10) ? "Found" : "Not found");
 ```
 
 4. **Trie** 🔡:
@@ -356,19 +358,32 @@ Result:      true
    - **When to Use**: For applications like autocomplete, dictionary implementations, spell-checking, and IP routing, where prefix-based searches are common and need to be efficient.
 
 ```
-   - **Words**:        Insert "cat", "can", "cap"
-   - **Step-by-Step**:
-       - Step 1: Insert "cat" → create nodes c → a → t
-       - Step 2: Insert "can" → c → a → n (reuse c → a)
-       - Step 3: Insert "cap" → c → a → p (reuse c → a)
-   - **Result**:       Trie structure:
-        ```
-        c
-         └── a
-              ├── t
-              ├── n
-              └── p
-        ```
+const trie = new Trie();
+trie.insert("cat");
+trie.insert("can");
+trie.insert("cap");
+
+console.log("Search 'cat':", trie.search("cat") ? "Found" : "Not found");
+console.log("Search 'dog':", trie.search("dog") ? "Found" : "Not found");
+```
+
+5. **B-Tree** 🌳
+   - **How**: A **self-balancing tree** that maintains sorted data and is optimized for systems requiring minimal disk I/O. B-Trees allow nodes to have multiple children, supporting efficient insertion, deletion, and search for large datasets.
+   - **Requires**: Unsorted data; it organizes data into a balanced, ordered structure.
+   - **Time Complexity**: O(log n) for insertion, deletion, and search
+   - **Space Complexity**: O(n)
+   - **When to Use**: Ideal for databases, filesystems, and applications that handle large datasets on disk, as it minimizes the number of accesses needed for read and write operations.
+
+```
+const btree = new BTree<number>(3, (a, b) => a - b); // Order 3 B-Tree
+btree.insert(25);
+btree.insert(15);
+btree.insert(5);
+
+console.log("Search 15:", btree.search(15) ? "Found" : "Not found");
+console.log("Delete 15");
+btree.delete(15);
+console.log("Search 15:", btree.search(15) ? "Found" : "Not found");
 ```
 
 ## 🌳 Trees Summary Table
@@ -406,11 +421,13 @@ Result:      true
    - **When to Use**: Ideal for membership testing in systems needing high-speed responses with low memory usage, such as in spell-checking, web caches, and network traffic filtering.
 
 ```
-   - **Data**:         {"apple", "banana", "grape"}
-   - **Check**:        Test membership of "apple", "mango"
-   - **Result**:       "apple" might be in the set, "mango" definitely not
-```
+const bloomFilter = new BloomFilter<string>(100); // Capacity for 100 items
+bloomFilter.add("apple");
+bloomFilter.add("banana");
 
+console.log("Check 'apple':", bloomFilter.check("apple") ? "Possibly in set" : "Not in set");
+console.log("Check 'grape':", bloomFilter.check("grape") ? "Possibly in set" : "Not in set");
+```
 
 ### 2. **HyperLogLog** 🧮
    - **How**: HyperLogLog is used for **cardinality estimation** (counting unique elements) in large datasets. It uses hash functions to map elements into "buckets," tracking the maximum number of leading zeroes in hash values to estimate the dataset's cardinality. This method requires significantly less memory than exact counting.
@@ -425,9 +442,12 @@ Result:      true
    - **When to Use**: Best for applications needing approximate unique counts with minimal memory, such as in analytics, network monitoring, and social media user tracking.
 
 ```
-   - **Data**:         Stream of users visiting a website
-   - **Estimate**:     Count unique users efficiently
-   - **Result**:       Approximate count of unique users without storing full list
+const hll = new HyperLogLog();
+hll.add("user1");
+hll.add("user2");
+hll.add("user1"); // Duplicate entry
+
+console.log("Approximate Unique Count:", hll.estimate());
 ```
 
 ### 3. **Count-Min Sketch** 📊
@@ -442,9 +462,13 @@ Result:      true
    - **When to Use**: For tracking item frequencies in data streams (e.g., popular topics in social media, network traffic analysis) where memory is constrained.
 
 ```
-   - **Data Stream**:  [apple, orange, apple, banana, orange, apple]
-   - **Estimate**:     Frequency of "apple"
-   - **Result**:       Approximate count with limited memory
+const cms = new CountMinSketch();
+cms.add("apple");
+cms.add("apple");
+cms.add("banana");
+
+console.log("Frequency of 'apple':", cms.query("apple"));
+console.log("Frequency of 'banana':", cms.query("banana"));
 ```
 
 ### 4. **t-digest** 🔢
@@ -460,9 +484,12 @@ Result:      true
    - **When to Use**: For quantile and percentile estimations in streaming data, useful in monitoring systems, real-time analytics, and latency tracking.
 
 ```
-   - **Data**:         Latency times for server responses
-   - **Estimate**:     Calculate 90th percentile
-   - **Result**:       Approximate high-percentile latency for monitoring
+const tDigest = new Tdigest();
+tDigest.add(100);
+tDigest.add(200);
+tDigest.add(300);
+
+console.log("90th Percentile:", tDigest.percentile(0.9));
 ```
 
 ### 5. **MinHash & SimHash** 🔎
@@ -474,10 +501,31 @@ Result:      true
    - **When to Use**: Useful for approximate similarity checks in large datasets, like recommendation engines, document deduplication, and detecting near-duplicates in content feeds.
 
 ```
-   - **Data**:         Similar documents or texts
-   - **Estimate**:     Calculate similarity between documents
-   - **Result**:       Quick similarity check for deduplication
+const minHash = new MinHash();
+minHash.add("apple");
+minHash.add("banana");
+
+console.log("MinHash Signature:", minHash.getSignature());
 ```
+
+### 6. **Skip List** 📊
+   - **How**: A **layered linked list** that allows fast insertion, deletion, and search operations by creating multiple levels of linked lists. The probabilistic structure enables skipping large sections of elements, providing an efficient alternative to balanced trees.
+   - **Requires**: Unordered data; automatically organizes data across levels for efficient access.
+   - **Time Complexity**: O(log n) for insertion, deletion, and search on average
+   - **Space Complexity**: O(n), where n is the number of elements
+   - **When to Use**: Useful for in-memory databases, priority queues, and cases where probabilistic balancing is preferred over strict balancing.
+
+```
+const skipList = new SkipList<number>();
+skipList.insert(3);
+skipList.insert(7);
+skipList.insert(9);
+
+console.log("Search 7:", skipList.search(7) ? "Found" : "Not found");
+skipList.delete(7);
+console.log("Search 7 after deletion:", skipList.search(7) ? "Found" : "Not found");
+```
+
 
 ### Summary Table
 
@@ -490,4 +538,3 @@ Result:      true
 | **SimHash**        | Insert: O(n)          | O(n)            | Similarity detection (e.g., document deduplication, social media content grouping, plagiarism detection)                                            |
 | **MinHash**        | Insert: O(n * k)      | O(n * k)        | Set similarity (e.g., document deduplication in search indexing, collaborative filtering, genomic analysis)                                        |
 | **Skip List**      | Avg O(log(n))         | O(n)            | Ordered set operations (e.g., in-memory databases, priority queues, version control)                                                               |
-
