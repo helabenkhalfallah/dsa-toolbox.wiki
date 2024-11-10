@@ -11,6 +11,14 @@
    - **Space Complexity**: O(1), requiring no additional storage aside from a few variables for indexing.
    - **When to Use**: Best suited for large, sorted datasets where the primary goal is fast lookup. Commonly used in applications like database indexing, dictionary search, and any scenario where data is pre-sorted for efficient retrieval.
 
+```
+   - **Array**:        [1, 3, 5, 7, 9, 11]
+   - **Target**:       7
+   - **Step 1**:       Check midpoint (5) -> Search right half
+   - **Step 2**:       New Array: [7, 9, 11] -> Check midpoint (7)
+   - **Result**:       Target found!
+```
+
 2. **ExponentialSearch** ⚡:
    - **How**: Exponential Search is a two-phase search technique designed for large, sorted datasets. It begins by **finding an interval where the target might be located** using exponential growth, then performs a binary search within this narrowed range:
       1. **Exponential Range Expansion**: Starting from the first element, it checks elements at progressively larger intervals (1, 2, 4, 8, 16, etc.) until it finds an element greater than or equal to the target. This approach quickly locates a possible range containing the target.
@@ -20,12 +28,53 @@
    - **Space Complexity**: O(1), as it operates in place without requiring additional data structures.
    - **When to Use**: Exponential Search is particularly useful for very large, sorted datasets where the approximate position of the target is unknown, such as in **unbounded or infinite-length arrays** (e.g., data streams) or when accessing elements in a remote database or file where direct access is costly.
 
+```
+   - **Array**:        [1, 3, 5, 7, 9, 11, 13, 15, 17]
+   - **Target**:       13
+   - **Step 1**:       Exponential growth (1, 2, 4, 8) -> Find range [8, 17]
+   - **Step 2**:       Binary Search in range -> Check midpoint (13)
+   - **Result**:       Target found!
+```
+
 3. **HybridSearch** 🔄:
    - **How**: Combines **linear search for small datasets and binary search for larger ones**. The search type adapts based on dataset size.
    - **Requires**: Unsorted data for linear search, **Sorted data** for binary search
    - **Time Complexity**: O(n) for small data, O(log n) for large data
    - **Space Complexity**: O(1)
    - **When to Use**: Useful when the dataset size varies, optimizing efficiency without prior sorting.
+
+```
+Array:       [3, 1, 4, 1, 5]
+Target:      4
+Config:      { linearSearchThreshold: 100, binarySearchThreshold: 10000, isSorted: false }
+Search Type: Linear Search (small array)
+Steps:
+  1. Starting linear search on unsorted array
+  2. Target found at index 2
+Result:      Index 2
+
+Array:       [1, 3, 5, 7, 9, 11, 13]
+Target:      9
+Config:      { linearSearchThreshold: 100, binarySearchThreshold: 10000, isSorted: true }
+Search Type: Binary Search (sorted mid-sized array)
+Steps:
+  1. Array is already sorted, starting binary search
+  2. Check midpoint (7) -> Search right half
+  3. New Array: [9, 11, 13] -> Check midpoint (9)
+  4. Target found at midpoint
+Result:      Index 4
+
+Array:       Array(100000).fill().map((_, i) => i)
+Target:      99999
+Config:      { linearSearchThreshold: 100, binarySearchThreshold: 10000, isSorted: true }
+Search Type: Red-Black Tree (large array)
+Steps:
+  1. Construct Red-Black Tree from dataset
+  2. Insert all elements into tree
+  3. Begin tree search for target
+  4. Target found in Red-Black Tree
+Result:      true
+```
 
 4. **LinearSearch** 🏃‍♂️:
    - **How**: Sequentially checks each element until the target is found, making it suitable for unsorted data.
@@ -34,12 +83,29 @@
    - **Space Complexity**: O(1)
    - **When to Use**: Best for small or unsorted datasets due to simplicity.
 
+```
+   - **Array**:        [4, 1, 7, 2, 9]
+   - **Target**:       7
+   - **Step 1**:       Check 4 -> Not Found
+   - **Step 2**:       Check 1 -> Not Found
+   - **Step 3**:       Check 7 -> Target found!
+   - **Result**:       Target found at index 2
+```
+
 5. **TernarySearch** 🔢:
    - **How**: **Divides the search range into three parts instead of two**, refining the search in **sorted data** by comparing the target with two middle elements.
    - **Requires**: **Sorted data**
    - **Time Complexity**: O(log₃ n)
    - **Space Complexity**: O(1)
    - **When to Use**: For sorted arrays, potentially improving efficiency in some cases over binary search.
+
+```
+   - **Array**:        [1, 2, 5, 8, 9, 12, 15]
+   - **Target**:       9
+   - **Step 1**:       Divide into thirds, check midpoints (5 and 12)
+   - **Step 2**:       Search middle section [8, 9]
+   - **Result**:       Target found at index 4
+```
 
 ---
 
@@ -52,6 +118,13 @@
    - **Space Complexity**: O(1) for in-place sorting (assuming the heap is built in the input array).
    - **When to Use**: Ideal when memory is a constraint, as it sorts in place without additional memory. However, it does not maintain the relative order of equal elements (not stable), making it less suitable when sorting stability is required.
 
+```
+   - **Array**:        [12, 3, 9, 1, 4, 7]
+   - **Step 1**:       Build max-heap -> [12, 4, 9, 1, 3, 7]
+   - **Step 2**:       Swap max with last, reduce heap size, re-heapify
+   - **Result**:       Sorted Array [1, 3, 4, 7, 9, 12]
+```
+
 2. **MergeSort** 🔄:
    - **How**: MergeSort is a **divide-and-conquer** algorithm that recursively splits the array into halves, sorts each half, and then merges them back together in sorted order. The merging process ensures that each element is placed in the correct position, resulting in a fully sorted array.
    - **Requires**: Unsorted data
@@ -59,12 +132,26 @@
    - **Space Complexity**: O(n), as it requires additional storage for merging the sorted halves.
    - **When to Use**: MergeSort is stable and ideal for large datasets where sorting stability is important. It’s also well-suited for linked lists, as it doesn’t require random access to elements and can merge linked lists efficiently without additional space overhead.
 
+```
+   - **Array**:        [5, 3, 8, 6, 2, 7, 4, 1]
+   - **Step 1**:       Split into [5, 3, 8, 6] and [2, 7, 4, 1]
+   - **Step 2**:       Split further and sort, then merge
+   - **Result**:       Sorted Array [1, 2, 3, 4, 5, 6, 7, 8]
+```
+
 3. **TimSort** ⏱️:
    - **How**: TimSort is a hybrid sorting algorithm based on MergeSort and Insertion Sort. It starts by breaking the array into small **runs** (sections of partially sorted elements), which it sorts individually using Insertion Sort. It then merges these sorted runs using a process similar to MergeSort. TimSort is particularly optimized for **real-world datasets**, where data often contains sorted or partially sorted sequences.
    - **Requires**: Unsorted data (but takes advantage of partially sorted sequences for efficiency)
    - **Time Complexity**: O(n log n) on average, O(n) in best cases when the data is already mostly sorted.
    - **Space Complexity**: O(n), as it requires additional memory to handle merging.
    - **When to Use**: TimSort is the default sort in JavaScript, Python, and Java because of its efficiency with real-world data. It’s particularly useful when handling datasets with pre-existing order, as it can exploit partially sorted runs to improve performance.
+
+```
+   - **Array**:        [12, 4, 7, 1, 9, 5]
+   - **Step 1**:       Break array into runs, sort each run
+   - **Step 2**:       Merge sorted runs
+   - **Result**:       Sorted Array [1, 4, 5, 7, 9, 12]
+```
 
 ---
 
@@ -76,11 +163,25 @@
    - **Space Complexity**: O(n), where n is the number of items in the cache.
    - **When to Use**: LFU is ideal for scenarios where items that are accessed most frequently are likely to be accessed again, such as in databases, content delivery networks, and recommendation systems where popular items need to stay in memory longer.
 
+```
+   - **Data**:         [A, B, A, C, A, B, D]
+   - **Step 1**:       Track frequency of each item
+   - **Step 2**:       Evict item with lowest frequency if cache is full
+   - **Result**:       LFU cache with most accessed items retained
+```
+
 2. **LRU (Least Recently Used)** 🕰️:
    - **How**: LRU cache removes the least recently accessed items to make room for new entries. Each time an item is accessed, it is moved to the most recent position in the cache (typically represented by a linked list or doubly linked list). When the cache reaches its capacity, the item that hasn’t been accessed the longest is evicted. LRU maintains ordering based on recency of access, ensuring that recently accessed items stay in the cache.
    - **Time Complexity**: O(1) for access and eviction, as both can be efficiently managed with a hash table and doubly linked list.
    - **Space Complexity**: O(n), where n is the number of items in the cache.
    - **When to Use**: LRU is optimal when there is a high likelihood that recently accessed items will be accessed again soon. It’s commonly used in operating systems, database caches, and web browsers where user access patterns follow temporal locality (i.e., recently used items are likely to be reused in the near future).
+
+```
+   - **Data**:         [A, B, C, D, E]
+   - **Step 1**:       Access items in sequence
+   - **Step 2**:       When cache limit is reached, evict least recently accessed item
+   - **Result**:       LRU cache retains most recently used items
+```
 
 ---
 
@@ -93,12 +194,26 @@
    - **Space Complexity**: O(n) for storing all elements.
    - **When to Use**: MaxHeap is ideal for **priority queues** where quick access to the largest element is required. Common applications include scheduling algorithms, simulations, and implementing the HeapSort algorithm.
 
+```
+   - **Array**:        [9, 4, 7, 1, -2, 6]
+   - **Step 1**:       Build max-heap
+   - **Step 2**:       Extract max element, re-heapify
+   - **Result**:       Max element always at root, enabling priority access
+```
+
 2. **MinHeap** 🔽:
    - **How**: A MinHeap is a **binary tree** where each parent node has a value less than or equal to its children, with the smallest element at the root. Similar to MaxHeap, insertion involves “bubbling up” smaller elements to maintain the order, and removing the root (smallest element) involves “bubbling down” the new root.
    - **Requires**: Unsorted data; the heap organizes data internally.
    - **Time Complexity**: O(log n) for insertion and deletion, as elements may need to adjust their position within the tree.
    - **Space Complexity**: O(n) for storing all elements.
    - **When to Use**: MinHeap is perfect for **priority queues** where quick access to the smallest element is important. It’s often used in algorithms like Dijkstra’s shortest path, Prim’s minimum spanning tree, and other scenarios where the smallest element must be processed first.
+
+```
+   - **Array**:        [9, 4, 7, 1, -2, 6]
+   - **Step 1**:       Build min-heap
+   - **Step 2**:       Extract min element, re-heapify
+   - **Result**:       Sorted elements by repeated min extraction
+```
 
 ---
 
@@ -113,6 +228,14 @@
    - **Space Complexity**: O(n), where n is the number of nodes.
    - **When to Use**: Ideal when frequent insertions and deletions are required without shifting elements, such as in dynamic data structures, stacks, and queues. It’s also useful when memory reallocation is undesirable, as in implementing real-time applications or dynamic memory systems.
 
+```
+   - **Operations**:   Insert 3 → 5 → 7 and delete 5
+   - **Step 1**:       Create head node 3
+   - **Step 2**:       Insert 5 after 3, then 7 after 5
+   - **Step 3**:       Delete 5 → Linked List: 3 → 7
+   - **Result**:       Linked list with nodes 3 → 7
+```
+
 2. **DoublyLinkedList** 🔄:
    - **How**: Similar to a LinkedList, but with each node containing pointers to both the previous and next nodes. This bidirectional linking allows traversal in both forward and backward directions, improving flexibility. DoublyLinkedLists allow for efficient deletion and insertion at both ends, as well as the ability to delete nodes from the middle without needing access to the head.
    - **Requires**: Unsorted or sorted data, depending on the application.
@@ -121,6 +244,14 @@
       - O(1) for insertion or deletion at both the head and tail.
    - **Space Complexity**: O(n), as each node requires additional memory to store a pointer to the previous node.
    - **When to Use**: Best when bidirectional traversal is needed, such as in browser history (moving back and forth between pages), undo/redo functionality in text editors, and implementing complex data structures like LRU caches. It’s also beneficial when frequent insertions and deletions are required at both ends.
+
+```
+   - **Operations**:   Insert 2 ↔ 4 ↔ 6, delete 4
+   - **Step 1**:       Create head node 2
+   - **Step 2**:       Insert 4 after 2, then 6 after 4
+   - **Step 3**:       Delete 4 → Doubly Linked List: 2 ↔ 6
+   - **Result**:       Doubly linked list with nodes 2 ↔ 6
+```
 
 ---
 
@@ -133,12 +264,30 @@
    - **Space Complexity**: O(n), where n is the number of elements in the queue.
    - **When to Use**: Ideal for processes that follow a **first-in, first-out order**, such as task scheduling, buffering data streams, handling requests in network traffic, and breadth-first search in graphs.
 
+```
+   - **Operations**:   Enqueue 1, 2, 3, Dequeue
+   - **Step 1**:       Enqueue 1 → Queue: [1]
+   - **Step 2**:       Enqueue 2 → Queue: [1, 2]
+   - **Step 3**:       Enqueue 3 → Queue: [1, 2, 3]
+   - **Step 4**:       Dequeue → Remove 1
+   - **Result**:       Queue [2, 3]
+```
+
 ### Stack 🧳:
 
    - **How**: A **Last-In-First-Out (LIFO)** data structure where elements are added (pushed) and removed (popped) only from the top. This makes the most recently added element the first to be removed. Stacks can be implemented using arrays or linked lists, depending on whether a fixed or dynamic size is required.
    - **Time Complexity**: O(1) for push (adding an element to the top) and pop (removing an element from the top), as these operations only modify the top element.
    - **Space Complexity**: O(n), where n is the number of elements in the stack.
    - **When to Use**: Stacks are useful for **reversing elements**, handling **backtracking** tasks (like navigating back in browser history), and **managing function calls** in programming languages, as each function call is pushed onto the stack and removed upon completion. Stacks are also essential in algorithms for evaluating expressions and parsing.
+
+```
+   - **Operations**:   Push 10, 20, 30, Pop
+   - **Step 1**:       Push 10 → Stack: [10]
+   - **Step 2**:       Push 20 → Stack: [10, 20]
+   - **Step 3**:       Push 30 → Stack: [10, 20, 30]
+   - **Step 4**:       Pop → Remove 30
+   - **Result**:       Stack [10, 20]
+```
 
 ---
 
@@ -151,12 +300,38 @@
    - **Space Complexity**: O(n)
    - **When to Use**: For applications needing efficient, dynamic insertion and deletion in a sorted structure, such as database indexing.
 
+```
+   - **Elements**:     Insert 5, 3, 7, 2, 4
+   - **Step-by-Step**:
+       - Step 1: Insert 5 as root
+       - Step 2: Insert 3 left of 5, then 7 right of 5
+       - Step 3: Insert 2 left of 3, then 4 right of 3
+   - **Result**:       BST:
+        ```
+          5
+         / \
+        3   7
+       / \
+      2   4
+        ```
+```
+
 2. **AVLTree** 🏋️‍♂️:
    - **How**: A **self-balancing binary search tree** that ensures the height difference (balance factor) between the left and right subtrees of any node is at most 1, -1, or 0. When this balance factor exceeds these values due to an insertion or deletion, the AVL tree performs **rotations (single or double)** to restore balance. This self-balancing prevents the tree from becoming skewed, maintaining efficient search times.
    - **Requires**: Unsorted data; automatically orders and balances itself.
    - **Time Complexity**: O(log n) for insert, delete, and search
    - **Space Complexity**: O(n)
    - **When to Use**: Ideal for applications with frequent inserts and deletes, where balanced height is crucial for consistent performance, like in-memory databases and priority queues.
+
+```
+   - **Elements**:     Insert 20, 4, 26, 3, 9
+   - **Step-by-Step**:
+       - Step 1: Insert 20 as root
+       - Step 2: Insert 4 left of 20, then 26 right of 20
+       - Step 3: Insert 3 left of 4, insert 9 right of 4
+       - Step 4: Perform rotations to balance
+   - **Result**:       Balanced AVL Tree
+```
 
 3. **RedBlackTree** 🔴⚫:
    - **How**: A **self-balancing binary search tree** that uses color properties and rotations to maintain balance. Each node is colored red or black, and these colors ensure that the longest path from the root to a leaf is no more than twice the length of the shortest path, keeping the tree height logarithmic. This color-coding allows it to balance itself after insertions or deletions without needing to be perfectly balanced.
@@ -165,12 +340,36 @@
    - **Space Complexity**: O(n)
    - **When to Use**: Suitable for applications requiring frequent updates with guaranteed balance, such as associative containers (e.g., maps, sets) and memory management subsystems.
 
+```
+   - **Elements**:     Insert 7, 3, 18, 10, 22, 8, 11, 26
+   - **Step-by-Step**:
+       - Step 1: Insert nodes and color each red or black
+       - Step 2: Apply rotations and color flips to balance
+   - **Result**:       Balanced Red-Black Tree
+```
+
 4. **Trie** 🔡:
    - **How**: A **prefix tree** where each node represents a character in a string, organizing words by common prefixes. Each path from the root to a leaf node spells out a word, enabling efficient storage and retrieval of words with shared prefixes stored only once. This makes Tries particularly effective for word-based operations.
    - **Requires**: Unsorted data; organizes words or sequences by shared prefixes.
    - **Time Complexity**: O(m) for insert, search, and delete, where m is the length of the word
    - **Space Complexity**: O(n * m), where n is the number of words and m is their average length
    - **When to Use**: For applications like autocomplete, dictionary implementations, spell-checking, and IP routing, where prefix-based searches are common and need to be efficient.
+
+```
+   - **Words**:        Insert "cat", "can", "cap"
+   - **Step-by-Step**:
+       - Step 1: Insert "cat" → create nodes c → a → t
+       - Step 2: Insert "can" → c → a → n (reuse c → a)
+       - Step 3: Insert "cap" → c → a → p (reuse c → a)
+   - **Result**:       Trie structure:
+        ```
+        c
+         └── a
+              ├── t
+              ├── n
+              └── p
+        ```
+```
 
 ## 🌳 Trees Summary Table
 
@@ -206,6 +405,13 @@
    - **Space Complexity**: O(m), where `m` is the size of the bit array
    - **When to Use**: Ideal for membership testing in systems needing high-speed responses with low memory usage, such as in spell-checking, web caches, and network traffic filtering.
 
+```
+   - **Data**:         {"apple", "banana", "grape"}
+   - **Check**:        Test membership of "apple", "mango"
+   - **Result**:       "apple" might be in the set, "mango" definitely not
+```
+
+
 ### 2. **HyperLogLog** 🧮
    - **How**: HyperLogLog is used for **cardinality estimation** (counting unique elements) in large datasets. It uses hash functions to map elements into "buckets," tracking the maximum number of leading zeroes in hash values to estimate the dataset's cardinality. This method requires significantly less memory than exact counting.
    - **Real-World Applications**:
@@ -218,6 +424,12 @@
    - **Space Complexity**: O(m), requiring fixed memory that scales minimally with dataset size
    - **When to Use**: Best for applications needing approximate unique counts with minimal memory, such as in analytics, network monitoring, and social media user tracking.
 
+```
+   - **Data**:         Stream of users visiting a website
+   - **Estimate**:     Count unique users efficiently
+   - **Result**:       Approximate count of unique users without storing full list
+```
+
 ### 3. **Count-Min Sketch** 📊
    - **How**: Count-Min Sketch provides approximate **frequency estimation** by hashing elements to multiple counters. The minimum counter value across hashes is taken as the frequency estimate, allowing frequency tracking with limited memory.
    - **Real-World Applications**:
@@ -228,6 +440,12 @@
    - **Time Complexity**: O(d) for insertion and query, where `d` is the depth (number of hash functions)
    - **Space Complexity**: O(w * d), where `w` is width (number of counters) and `d` is depth
    - **When to Use**: For tracking item frequencies in data streams (e.g., popular topics in social media, network traffic analysis) where memory is constrained.
+
+```
+   - **Data Stream**:  [apple, orange, apple, banana, orange, apple]
+   - **Estimate**:     Frequency of "apple"
+   - **Result**:       Approximate count with limited memory
+```
 
 ### 4. **t-digest** 🔢
    - **How**: t-digest approximates **quantile calculations** and is efficient for tracking high percentiles in large datasets. By clustering data points into centroids representing ranges of values, t-digest enables accurate quantile estimation with a compact structure.
@@ -241,6 +459,12 @@
    - **Space Complexity**: O(n) for storing centroids
    - **When to Use**: For quantile and percentile estimations in streaming data, useful in monitoring systems, real-time analytics, and latency tracking.
 
+```
+   - **Data**:         Latency times for server responses
+   - **Estimate**:     Calculate 90th percentile
+   - **Result**:       Approximate high-percentile latency for monitoring
+```
+
 ### 5. **MinHash & SimHash** 🔎
    - **How**: MinHash and SimHash are **similarity estimation algorithms** that provide a way to compare datasets by creating compact "signatures." MinHash is used for set similarity, ideal for deduplication, while SimHash is more common for text or vector similarity.
    - **Real-World Applications**:
@@ -248,6 +472,12 @@
      - **SimHash**: Deployed in search engines for duplicate content detection, social media for grouping similar posts, and plagiarism detection.
    - **Time Complexity**: O(n) for creating a signature, where `n` is the number of elements or features
    - **When to Use**: Useful for approximate similarity checks in large datasets, like recommendation engines, document deduplication, and detecting near-duplicates in content feeds.
+
+```
+   - **Data**:         Similar documents or texts
+   - **Estimate**:     Calculate similarity between documents
+   - **Result**:       Quick similarity check for deduplication
+```
 
 ### Summary Table
 
