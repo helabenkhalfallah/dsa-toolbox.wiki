@@ -190,10 +190,13 @@ console.log("LRU Cache Contents:", lruCache);
    - **When to Use**: MaxHeap is ideal for **priority queues** where quick access to the largest element is required. Common applications include scheduling algorithms, simulations, and implementing the HeapSort algorithm.
 
 ```
-   - **Array**:        [9, 4, 7, 1, -2, 6]
-   - **Step 1**:       Build max-heap
-   - **Step 2**:       Extract max element, re-heapify
-   - **Result**:       Max element always at root, enabling priority access
+const maxHeap = new MaxHeap<number>();
+maxHeap.insert(10);
+maxHeap.insert(5);
+maxHeap.insert(20);
+
+console.log("Max element:", maxHeap.extract()); // Output: 20
+console.log("Heap after extraction:", maxHeap);
 ```
 
 2. **MinHeap** 🔽:
@@ -227,11 +230,14 @@ console.log("Heap After Extraction:", minHeap);
    - **When to Use**: Ideal when frequent insertions and deletions are required without shifting elements, such as in dynamic data structures, stacks, and queues. It’s also useful when memory reallocation is undesirable, as in implementing real-time applications or dynamic memory systems.
 
 ```
-   - **Operations**:   Insert 3 → 5 → 7 and delete 5
-   - **Step 1**:       Create head node 3
-   - **Step 2**:       Insert 5 after 3, then 7 after 5
-   - **Step 3**:       Delete 5 → Linked List: 3 → 7
-   - **Result**:       Linked list with nodes 3 → 7
+const linkedList = new LinkedList<number>();
+linkedList.append(3);
+linkedList.append(5);
+linkedList.append(7);
+
+console.log("Search 5:", linkedList.contains(5) ? "Found" : "Not found");
+linkedList.remove(5);
+console.log("Search 5 after deletion:", linkedList.contains(5) ? "Found" : "Not found");
 ```
 
 2. **DoublyLinkedList** 🔄:
@@ -244,11 +250,14 @@ console.log("Heap After Extraction:", minHeap);
    - **When to Use**: Best when bidirectional traversal is needed, such as in browser history (moving back and forth between pages), undo/redo functionality in text editors, and implementing complex data structures like LRU caches. It’s also beneficial when frequent insertions and deletions are required at both ends.
 
 ```
-   - **Operations**:   Insert 2 ↔ 4 ↔ 6, delete 4
-   - **Step 1**:       Create head node 2
-   - **Step 2**:       Insert 4 after 2, then 6 after 4
-   - **Step 3**:       Delete 4 → Doubly Linked List: 2 ↔ 6
-   - **Result**:       Doubly linked list with nodes 2 ↔ 6
+const doublyLinkedList = new DoublyLinkedList<number>();
+doublyLinkedList.append(2);
+doublyLinkedList.append(4);
+doublyLinkedList.append(6);
+
+console.log("Search 4:", doublyLinkedList.contains(4) ? "Found" : "Not found");
+doublyLinkedList.remove(4);
+console.log("Search 4 after deletion:", doublyLinkedList.contains(4) ? "Found" : "Not found");
 ```
 
 ---
