@@ -126,17 +126,15 @@
 
 ## 🚪 Queue and Stack
 
-### Queue
+### Queue 🏃‍♀️:
 
-**Queue** 🏃‍♀️:
    - **How**: A **First-In-First-Out (FIFO)** data structure where elements are added to the rear (enqueue) and removed from the front (dequeue). This sequential order of operations ensures that the first element added is also the first to be removed. Queues can be implemented using arrays or linked lists, and are often circular to maximize space efficiency in fixed-size implementations.
    - **Time Complexity**: O(1) for both enqueue (adding an element to the rear) and dequeue (removing an element from the front), as these operations affect only the ends of the queue.
    - **Space Complexity**: O(n), where n is the number of elements in the queue.
    - **When to Use**: Ideal for processes that follow a **first-in, first-out order**, such as task scheduling, buffering data streams, handling requests in network traffic, and breadth-first search in graphs.
 
-### Stack
+### Stack 🧳:
 
-**Stack** 🧳:
    - **How**: A **Last-In-First-Out (LIFO)** data structure where elements are added (pushed) and removed (popped) only from the top. This makes the most recently added element the first to be removed. Stacks can be implemented using arrays or linked lists, depending on whether a fixed or dynamic size is required.
    - **Time Complexity**: O(1) for push (adding an element to the top) and pop (removing an element from the top), as these operations only modify the top element.
    - **Space Complexity**: O(n), where n is the number of elements in the stack.
