@@ -85,6 +85,13 @@
    - Space Complexity: O(n)
    - When to Use: When a max-priority queue is needed.
 
+2. **MinHeap** 🔽:
+   - How: A binary tree where each parent node is smaller than its children.
+   - Requires: Unsorted data (internally ordered)
+   - Time Complexity: O(log n) for insertion, O(1) for extracting the min
+   - Space Complexity: O(n)
+   - When to Use: For priority queues where the smallest element needs quick access.
+
 ---
 
 ## 🔗 Linked List
@@ -94,6 +101,13 @@
    - Time Complexity: O(n) for search
    - Space Complexity: O(n)
    - When to Use: For dynamic insertion/deletion.
+
+2. **DoublyLinkedList** 🔄:
+   - How: A linked list where each node has references to both its next and previous nodes.
+   - Requires: Unsorted or sorted data
+   - Time Complexity: O(n) for search and insert
+   - Space Complexity: O(n)
+   - When to Use: For data structures that require bidirectional traversal.
 
 ---
 
