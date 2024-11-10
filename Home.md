@@ -137,4 +137,10 @@ DSA Toolbox is open-source and available under the [MIT License](https://opensou
 
 ---
 
+## 🚀 Contributing
+
+For contributions, we invite you to read our [Contributing Guide](https://github.com/helabenkhalfallah/dsa-toolbox/wiki/Contributing-to-DSA-Toolbox) to get started and ensure a smooth process.
+
+---
+
 > Let's code smarter and more efficiently with **DSA Toolbox**! 🎉
